@@ -14,6 +14,7 @@ import NavBar from "./components/NavBar";
 import ProjectsSection from "./components/ProjectsSection";
 import RecentMusic from "./components/RecentMusic";
 import ResumeSection from "./components/ResumeSection";
+import SectionHeading from "./components/SectionHeading";
 
 export const metadata: Metadata = {
   alternates: {
@@ -44,12 +45,9 @@ export default function Home() {
           aria-labelledby="hobbies-heading"
         >
           <div className="mx-auto max-w-5xl px-6 py-14 text-center md:px-8 md:py-28">
-            <h2
-              id="hobbies-heading"
-              className="mx-auto inline-block w-max max-w-full cursor-default text-2xl font-semibold tracking-tight text-sky-950 transition-[font-weight] duration-300 ease-out hover:font-bold md:text-3xl dark:text-sky-100"
-            >
+            <SectionHeading id="hobbies-heading">
               Hobbies
-            </h2>
+            </SectionHeading>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 md:text-lg dark:text-slate-300">
               Outside of work, I enjoy thrifting, bass fishing, spending time outdoors, and
               playing golf. I also love keeping up with fashion and
@@ -67,15 +65,12 @@ export default function Home() {
           aria-labelledby="ask-atlas-heading"
         >
           <div className="mx-auto max-w-2xl px-6 py-14 text-center md:px-8 md:py-28">
-            <div className="mx-auto flex w-max max-w-full items-center justify-center gap-2.5">
-              <AtlasDog size={44} />
-              <h2
-                id="ask-atlas-heading"
-                className="cursor-default text-2xl font-semibold tracking-tight text-sky-950 transition-[font-weight] duration-300 ease-out hover:font-bold md:text-3xl dark:text-sky-100"
-              >
-                Ask Atlas
-              </h2>
-            </div>
+            <SectionHeading
+              id="ask-atlas-heading"
+              leading={<AtlasDog size={44} />}
+            >
+              Ask Atlas
+            </SectionHeading>
             <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg dark:text-slate-300">
               Atlas is my AI assistant. Ask it anything you&apos;d want
               to know about my background, projects, or experience before
@@ -104,12 +99,9 @@ export default function Home() {
           aria-labelledby="contact-heading"
         >
           <div className="mx-auto max-w-2xl px-6 py-14 md:px-8 md:py-28">
-            <h2
-              id="contact-heading"
-              className="mx-auto block w-max max-w-full cursor-default text-center text-2xl font-semibold tracking-tight text-sky-950 transition-[font-weight] duration-300 ease-out hover:font-bold md:text-3xl dark:text-sky-100"
-            >
+            <SectionHeading id="contact-heading">
               Let&apos;s Connect!
-            </h2>
+            </SectionHeading>
             <ContactCard />
           </div>
         </FadeInSection>

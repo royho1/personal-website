@@ -2,6 +2,7 @@
 
 import { useReducedMotion } from "framer-motion";
 import FadeInSection from "./FadeInSection";
+import SectionHeading from "./SectionHeading";
 import Sparkles from "./Sparkles";
 
 const resumePdfPath = "/Roy_Ho_Resume.pdf";
@@ -20,7 +21,6 @@ type ResumeSectionProps = {
 export default function ResumeSection({
   titleElement = "h2",
 }: ResumeSectionProps) {
-  const Title = titleElement;
   const reduceMotion = useReducedMotion();
 
   return (
@@ -31,12 +31,9 @@ export default function ResumeSection({
       aria-labelledby="resume-heading"
     >
       <div className="mx-auto max-w-3xl px-6 py-14 text-center md:px-8 md:py-28">
-        <Title
-          id="resume-heading"
-          className="inline-block w-max max-w-full cursor-default text-2xl font-semibold tracking-tight text-sky-950 transition-[font-weight] duration-300 ease-out hover:font-bold md:text-3xl dark:text-sky-100"
-        >
+        <SectionHeading id="resume-heading" as={titleElement}>
           Resume
-        </Title>
+        </SectionHeading>
         <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg dark:text-slate-300">
           View or download a PDF of my experience, education, and skills.
         </p>

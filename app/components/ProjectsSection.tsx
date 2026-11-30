@@ -18,6 +18,7 @@ import type { AdditionalProjectIconVariant } from "./AdditionalProjectIcons";
 import DrowsyEyeIcon from "./DrowsyEyeIcon";
 import FadeInSection from "./FadeInSection";
 import ProjectModal, { type ProjectModalData } from "./ProjectModal";
+import SectionHeading from "./SectionHeading";
 import StatusBadge from "./StatusBadge";
 import {
   FILTERS,
@@ -288,32 +289,34 @@ function FeaturedProjectIcon({
   size = "lg",
 }: {
   variant: FeaturedProjectIconVariant;
-  size?: "sm" | "lg";
+  size?: "sm" | "lg" | "xl";
 }) {
-  const iconClass = size === "lg" ? "h-14 w-14" : "h-9 w-9";
+  const iconClass =
+    size === "xl" ? "h-20 w-20" : size === "lg" ? "h-14 w-14" : "h-9 w-9";
+  const barsBox =
+    size === "xl" ? "h-20 w-20" : size === "lg" ? "h-14 w-14" : "h-9 w-9";
+  const barWide = size === "xl" ? "w-3.5" : size === "lg" ? "w-3" : "w-2";
+  const barShort =
+    size === "xl" ? "h-8" : size === "lg" ? "h-6" : "h-4";
+  const barTall =
+    size === "xl" ? "h-16" : size === "lg" ? "h-12" : "h-8";
+  const barMid =
+    size === "xl" ? "h-12" : size === "lg" ? "h-9" : "h-6";
 
   if (variant === "bars") {
     return (
       <div
-        className={`flex items-end justify-center gap-1 text-sky-600 dark:text-sky-400 ${
-          size === "lg" ? "h-14 w-14" : "h-9 w-9"
-        }`}
+        className={`flex items-end justify-center gap-1 text-sky-600 dark:text-sky-400 ${barsBox}`}
         aria-hidden
       >
         <span
-          className={`origin-bottom rounded-sm bg-current animate-bar-grow-1 ${
-            size === "lg" ? "h-6 w-3" : "h-4 w-2"
-          }`}
+          className={`origin-bottom rounded-sm bg-current animate-bar-grow-1 ${barShort} ${barWide}`}
         />
         <span
-          className={`origin-bottom rounded-sm bg-current animate-bar-grow-2 ${
-            size === "lg" ? "h-12 w-3" : "h-8 w-2"
-          }`}
+          className={`origin-bottom rounded-sm bg-current animate-bar-grow-2 ${barTall} ${barWide}`}
         />
         <span
-          className={`origin-bottom rounded-sm bg-current animate-bar-grow-3 ${
-            size === "lg" ? "h-9 w-3" : "h-6 w-2"
-          }`}
+          className={`origin-bottom rounded-sm bg-current animate-bar-grow-3 ${barMid} ${barWide}`}
         />
       </div>
     );
@@ -343,9 +346,14 @@ function ProjectCardMedia({
 }: {
   gradient: string;
   fallback: ReactNode;
-  size: "featured" | "additional";
+  size: "featured" | "featured-lead" | "additional";
 }) {
-  const heightClass = size === "featured" ? "h-44" : "h-28";
+  const heightClass =
+    size === "featured-lead"
+      ? "h-52 flex-1 min-h-52"
+      : size === "featured"
+        ? "h-44"
+        : "h-28";
 
   return (
     <div
@@ -410,6 +418,107 @@ function featuredToGalleryItem(project: FeaturedProject): GalleryItem {
     },
     fallback: <FeaturedProjectIcon variant={project.iconVariant} size="lg" />,
   };
+}
+
+type FeaturedProjectCardProps = {
+  project: FeaturedProject;
+  galleryIndex: number;
+  onOpen: (galleryIndex: number) => void;
+  cardHoverLift: { y: number; transition: { duration: number; ease: "easeOut" } } | undefined;
+  lead?: boolean;
+  className?: string;
+};
+
+function FeaturedProjectCard({
+  project,
+  galleryIndex,
+  onOpen,
+  cardHoverLift,
+  lead = false,
+  className = "",
+}: FeaturedProjectCardProps) {
+  const domId =
+    FEATURED_PROJECT_DOM_IDS[
+      project.title as keyof typeof FEATURED_PROJECT_DOM_IDS
+    ];
+
+  return (
+    <motion.button
+      id={domId}
+      type="button"
+      layout
+      variants={cardVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      whileHover={cardHoverLift}
+      tabIndex={0}
+      onClick={() => {
+        if (galleryIndex < 0) return;
+        onOpen(galleryIndex);
+      }}
+      aria-label={`Open ${project.title} details`}
+      className={`group relative flex h-full w-full scroll-mt-28 flex-col overflow-hidden rounded-xl bg-white p-0 text-left font-inherit dark:bg-slate-800/70 ${PROJECT_CARD_SURFACE} ${className}`.trim()}
+    >
+      {project.award && (
+        <span className="pointer-events-none absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50/95 px-2 py-0.5 text-[10px] font-semibold text-amber-800 shadow-sm shadow-amber-900/10 backdrop-blur-sm dark:border-amber-400/40 dark:bg-amber-500/10 dark:text-amber-200">
+          <Star
+            className="h-3 w-3 fill-amber-400 text-amber-500"
+            aria-hidden
+          />
+          {project.award}
+        </span>
+      )}
+
+      <ProjectCardMedia
+        gradient={project.gradient}
+        fallback={
+          <FeaturedProjectIcon
+            variant={project.iconVariant}
+            size={lead ? "xl" : "lg"}
+          />
+        }
+        size={lead ? "featured-lead" : "featured"}
+      />
+
+      <div
+        className={`flex flex-1 flex-col ${
+          lead ? "p-6 md:p-7" : "p-5 md:p-6"
+        }`}
+      >
+        <h3
+          className={`font-semibold text-sky-950 dark:text-sky-100 ${
+            lead ? "text-xl md:text-2xl" : "text-lg"
+          }`}
+        >
+          {project.title}
+        </h3>
+        <p
+          className={`mt-3 flex-1 leading-relaxed text-slate-600 dark:text-slate-300 ${
+            lead ? "text-base" : "text-sm"
+          }`}
+        >
+          {project.description}
+        </p>
+        <p
+          className={`pointer-events-none mt-4 text-slate-500 dark:text-slate-400 ${
+            lead ? "text-sm" : "text-xs"
+          }`}
+        >
+          {project.tech}
+        </p>
+        <span
+          className={`mt-5 ${lead ? "text-base" : "text-sm"} ${VIEW_PROJECT_LINK}`}
+        >
+          View project
+          <FaExpand
+            className={`h-4 w-4 ${VIEW_PROJECT_ICON}`}
+            aria-hidden
+          />
+        </span>
+      </div>
+    </motion.button>
+  );
 }
 
 function additionalToGalleryItem(project: AdditionalProject): GalleryItem {
@@ -532,23 +641,25 @@ export default function ProjectsSection() {
       aria-labelledby="projects-heading"
     >
       <div className="mx-auto max-w-6xl px-6 py-14 md:px-8 md:py-28">
-        <div className="flex items-center justify-center gap-3">
-          <h2
-            id="projects-heading"
-            className="cursor-default text-center text-2xl font-semibold tracking-tight text-sky-950 transition-[font-weight] duration-300 ease-out hover:font-bold md:text-3xl dark:text-sky-100"
-          >
-            Featured Projects
-          </h2>
-          <a
-            href="https://github.com/royho1"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Roy Ho GitHub profile"
-            className="cursor-pointer text-slate-500 transition-all duration-200 hover:scale-110 hover:text-sky-900 dark:text-slate-400 dark:hover:text-sky-300"
-          >
-            <FaGithub className="h-7 w-7 text-[#181717] dark:text-white" aria-hidden />
-          </a>
-        </div>
+        <SectionHeading
+          id="projects-heading"
+          trailing={
+            <a
+              href="https://github.com/royho1"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Roy Ho GitHub profile"
+              className="cursor-pointer text-slate-500 transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-sky-900 dark:text-slate-400 dark:hover:text-sky-300"
+            >
+              <FaGithub
+                className="h-7 w-7 text-[#181717] dark:text-white"
+                aria-hidden
+              />
+            </a>
+          }
+        >
+          Featured Projects
+        </SectionHeading>
 
         <div
           role="tablist"
@@ -577,97 +688,58 @@ export default function ProjectsSection() {
           })}
         </div>
 
-        <div className="mt-8 grid gap-5 md:mt-12 md:grid-cols-3 md:gap-8">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:grid-rows-2">
           <AnimatePresence mode="popLayout">
-            {visibleFeatured.map((project) => {
-              const fallback = (
-                <FeaturedProjectIcon variant={project.iconVariant} size="lg" />
-              );
+            {visibleFeatured.map((project, index) => {
               const galleryIndex = gallery.findIndex(
                 (item) => item.id === project.title,
               );
-              const domId =
-                FEATURED_PROJECT_DOM_IDS[
-                  project.title as keyof typeof FEATURED_PROJECT_DOM_IDS
-                ];
+              const isLead = index === 0;
+              const leadAlone = isLead && visibleFeatured.length === 1;
 
               return (
-                <motion.button
+                <FeaturedProjectCard
                   key={project.title}
-                  id={domId}
-                  type="button"
-                  layout
-                  variants={cardVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit="exit"
-                  whileHover={cardHoverLift}
-                  tabIndex={0}
-                  onClick={() => {
-                    if (galleryIndex < 0) return;
-                    setSelectedIndex(galleryIndex);
-                  }}
-                  aria-label={`Open ${project.title} details`}
-                  className={`group relative flex h-full w-full scroll-mt-28 flex-col overflow-hidden rounded-xl bg-white p-0 text-left font-inherit dark:bg-slate-800/70 ${PROJECT_CARD_SURFACE}`}
-                >
-                  {project.award && (
-                    <span className="pointer-events-none absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50/95 px-2 py-0.5 text-[10px] font-semibold text-amber-800 shadow-sm shadow-amber-900/10 backdrop-blur-sm dark:border-amber-400/40 dark:bg-amber-500/10 dark:text-amber-200">
-                      <Star
-                        className="h-3 w-3 fill-amber-400 text-amber-500"
-                        aria-hidden
-                      />
-                      {project.award}
-                    </span>
-                  )}
-
-                  <ProjectCardMedia
-                    gradient={project.gradient}
-                    fallback={fallback}
-                    size="featured"
-                  />
-
-                  <div className="flex flex-1 flex-col p-5 md:p-6">
-                    <h3 className="text-lg font-semibold text-sky-950 dark:text-sky-100">
-                      {project.title}
-                    </h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      {project.description}
-                    </p>
-                    <p className="pointer-events-none mt-4 text-xs text-slate-500 dark:text-slate-400">
-                      {project.tech}
-                    </p>
-                    <span className={`mt-5 text-sm ${VIEW_PROJECT_LINK}`}>
-                      View project
-                      <FaExpand
-                        className={`h-4 w-4 ${VIEW_PROJECT_ICON}`}
-                        aria-hidden
-                      />
-                    </span>
-                  </div>
-                </motion.button>
+                  project={project}
+                  galleryIndex={galleryIndex}
+                  onOpen={setSelectedIndex}
+                  cardHoverLift={cardHoverLift}
+                  lead={isLead}
+                  className={
+                    isLead
+                      ? leadAlone
+                        ? "md:col-span-2 lg:col-span-3 lg:row-span-2"
+                        : "md:col-span-2 lg:col-span-2 lg:row-span-2"
+                      : undefined
+                  }
+                />
               );
             })}
           </AnimatePresence>
         </div>
 
         <div className="mt-12 md:mt-16">
-          <div className="flex items-center justify-center gap-3">
-            <h3
-              id="additional-projects"
-              className="scroll-mt-28 cursor-default text-center text-xl font-semibold tracking-tight text-sky-950 md:text-2xl dark:text-sky-100"
-            >
-              Additional Projects
-            </h3>
-            <a
-              href="https://github.com/royho1"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Roy Ho GitHub profile"
-              className="cursor-pointer text-slate-500 transition-all duration-200 hover:scale-110 hover:text-sky-900 dark:text-slate-400 dark:hover:text-sky-300"
-            >
-              <FaGithub className="h-6 w-6 text-[#181717] dark:text-white" aria-hidden />
-            </a>
-          </div>
+          <SectionHeading
+            id="additional-projects"
+            as="h3"
+            className="scroll-mt-28"
+            trailing={
+              <a
+                href="https://github.com/royho1"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Roy Ho GitHub profile"
+                className="cursor-pointer text-slate-500 transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-sky-900 dark:text-slate-400 dark:hover:text-sky-300"
+              >
+                <FaGithub
+                  className="h-6 w-6 text-[#181717] dark:text-white"
+                  aria-hidden
+                />
+              </a>
+            }
+          >
+            Additional Projects
+          </SectionHeading>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <AnimatePresence mode="popLayout">
               {visibleAdditional.map((project) => {

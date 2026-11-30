@@ -3,6 +3,7 @@
 import { motion, type Variants } from "framer-motion";
 import CertificationsCard from "./CertificationsCard";
 import EducationCard from "./EducationCard";
+import SectionHeading from "./SectionHeading";
 import type { ComponentType, SVGProps } from "react";
 import {
   FaBrain,
@@ -91,13 +92,11 @@ export default function AboutSection() {
         whileInView="visible"
         viewport={{ once: true, amount: "some" }}
       >
-        <motion.h2
-          id="about-heading"
-          variants={itemVariants}
-          className="mx-auto block w-max max-w-full cursor-default text-center text-2xl font-semibold tracking-tight text-sky-950 transition-[font-weight] duration-300 ease-out hover:font-bold md:text-3xl dark:text-sky-100"
-        >
-          About
-        </motion.h2>
+        <motion.div variants={itemVariants}>
+          <SectionHeading id="about-heading">
+            About
+          </SectionHeading>
+        </motion.div>
 
         <div className="mt-12 grid items-start gap-12 lg:grid-cols-[1.1fr_minmax(0,1fr)] lg:gap-16">
           <div className="space-y-8">

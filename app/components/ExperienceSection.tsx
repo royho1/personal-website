@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import FadeInSection from "./FadeInSection";
+import SectionHeading from "./SectionHeading";
 import {
   duration,
   experiences,
@@ -99,10 +100,10 @@ function DateMeta({
         {dates.start} – {dates.end}
       </p>
       {isPresent ? (
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-[13px] font-semibold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[13px] font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
           <span
             aria-hidden
-            className="h-2 w-2 shrink-0 rounded-full bg-sky-600 dark:bg-sky-400"
+            className="h-2 w-2 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400"
           />
           Current
         </span>
@@ -130,10 +131,10 @@ function MobileDateRow({
         {dates.start} – {dates.end}
       </p>
       {isPresent ? (
-        <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+        <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
           <span
             aria-hidden
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-600 dark:bg-sky-400"
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400"
           />
           Current
         </span>
@@ -193,7 +194,7 @@ function ExperienceCard({
           aria-hidden
           className={`absolute left-1/2 z-10 hidden h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full md:block ${
             isPresent
-              ? "bg-sky-600 ring-4 ring-sky-100 dark:bg-sky-500 dark:ring-sky-950"
+              ? "bg-emerald-600 ring-4 ring-emerald-100 dark:bg-emerald-500 dark:ring-emerald-950"
               : "border-2 border-sky-600 bg-white dark:border-sky-500 dark:bg-slate-900"
           }`}
           style={{ top: MARKER_TOP }}
@@ -343,12 +344,9 @@ export default function ExperienceSection() {
       aria-labelledby="experience-heading"
     >
       <div className="mx-auto max-w-[1040px] px-6 py-14 md:px-8 md:py-28">
-        <h2
-          id="experience-heading"
-          className="mx-auto block w-max max-w-full cursor-default text-center text-[28px] font-semibold tracking-tight text-sky-950 transition-[font-weight] duration-300 ease-out hover:font-bold dark:text-sky-100"
-        >
+        <SectionHeading id="experience-heading">
           Experience
-        </h2>
+        </SectionHeading>
 
         <motion.div
           id="experience-timeline"
