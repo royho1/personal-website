@@ -400,6 +400,74 @@ html {
   animation: network-edge 3s ease-in-out infinite 0.85s;
 }
 
+/* Hindsight / Solstice card marks. Explicit classes so the loops stay in
+ * the compiled CSS. Motion is opt-in for reduced-motion users. */
+.hindsight-logo-glow,
+.hindsight-logo-core {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.solstice-logo-rays {
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hindsight-logo-glow {
+    animation: hindsight-glow-pulse 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .hindsight-logo-core {
+    animation: hindsight-core-breathe 1s ease-in-out infinite;
+  }
+
+  .solstice-logo-mark {
+    animation: solstice-logo-float 4s ease-in-out infinite;
+  }
+
+  .solstice-logo-rays {
+    animation: solstice-rays-spin 20s linear infinite;
+  }
+}
+
+@keyframes hindsight-glow-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes hindsight-core-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes solstice-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes solstice-rays-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Trend line draws in ~1.2s, arrow fades/scales in, brief hold, reset. */
 @keyframes trend-line {
   0% {
@@ -661,7 +729,11 @@ html {
   .animate-bar-grow-1,
   .animate-bar-grow-2,
   .animate-bar-grow-3,
-  .atlas-idle-float {
+  .atlas-idle-float,
+  .hindsight-logo-glow,
+  .hindsight-logo-core,
+  .solstice-logo-mark,
+  .solstice-logo-rays {
     animation: none !important;
   }
 }
@@ -809,72 +881,4 @@ html.theme-switching *,
 html.theme-switching *::before,
 html.theme-switching *::after {
   transition: none !important;
-}
-
-/* Hindsight / Solstice card marks. Motion is opt-in so reduced-motion users
- * keep the static icons. Only transform and opacity are animated. */
-.hindsight-logo-glow,
-.hindsight-logo-core {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.solstice-logo-rays {
-  transform-origin: center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hindsight-logo-glow {
-    animation: hindsight-glow-pulse 1s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-
-  .hindsight-logo-core {
-    animation: hindsight-core-breathe 1s ease-in-out infinite;
-  }
-
-  .solstice-logo-mark {
-    animation: solstice-logo-float 4s ease-in-out infinite;
-  }
-
-  .solstice-logo-rays {
-    animation: solstice-rays-spin 20s linear infinite;
-  }
-}
-
-@keyframes hindsight-glow-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.35;
-  }
-  75%,
-  100% {
-    transform: scale(2);
-    opacity: 0;
-  }
-}
-
-@keyframes hindsight-core-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.08);
-  }
-}
-
-@keyframes solstice-logo-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes solstice-rays-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }

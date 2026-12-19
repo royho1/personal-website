@@ -38,6 +38,8 @@ export type ProjectMediaSlide = {
   description: string;
   /** Optional image alt; falls back to `title` in the modal. */
   alt?: string;
+  /** Light panel so dark artwork stays readable on the dark-mode slide stage. */
+  lightBackground?: boolean;
 };
 
 export function projectMedia(
@@ -52,6 +54,12 @@ export function projectMedia(
 }
 
 export const SF_RESTAURANT_SAFETY_MAP_MEDIA: ProjectMediaSlide[] = [
+  {
+    src: "/projects/sf-restaurant-safety-map/sf-restaurant-safety-map-logo.png",
+    title: "SF Restaurant Safety Map",
+    description: "Green, yellow, and red for Pass, Conditional Pass, and Closure.",
+    lightBackground: true,
+  },
   {
     src: "/projects/sf-restaurant-safety-map/citywide-map.jpg",
     title: "Citywide Map",
@@ -98,6 +106,12 @@ export const HINDSIGHT_MEDIA: ProjectMediaSlide[] = [
 ];
 
 export const SOLSTICE_MEDIA: ProjectMediaSlide[] = [
+  {
+    src: "/projects/solstice/logo-mark.png",
+    title: "Solstice",
+    description: "Sun mark with an S in the center.",
+    alt: "Solstice logo: an orange sun with an S in the center",
+  },
   {
     src: "/projects/solstice/cover.png",
     title: "Solstice",
