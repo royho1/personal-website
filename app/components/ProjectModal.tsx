@@ -71,27 +71,20 @@ export default function ProjectModal({
   const hasLiveDemo = project?.liveDemo != null;
   const hasMediaCarousel = !hasLiveDemo && media.length > 1;
   const [mediaIndex, setMediaIndex] = useState(0);
-  /** 1 = next/right, -1 = previous/left — drives slide enter/exit direction. */
-  const [slideDirection, setSlideDirection] = useState(1);
   const canNavigateProjects =
     typeof onPrev === "function" &&
     typeof onNext === "function" &&
     (total ?? 0) > 1;
 
-  const goToMedia = useCallback((nextIndex: number, direction: 1 | -1) => {
-    setSlideDirection(direction);
-    setMediaIndex(nextIndex);
-  }, []);
-
   const showPrevMedia = useCallback(() => {
     if (media.length === 0) return;
-    goToMedia((mediaIndex - 1 + media.length) % media.length, -1);
-  }, [goToMedia, media.length, mediaIndex]);
+    setMediaIndex((mediaIndex - 1 + media.length) % media.length);
+  }, [media.length, mediaIndex]);
 
   const showNextMedia = useCallback(() => {
     if (media.length === 0) return;
-    goToMedia((mediaIndex + 1) % media.length, 1);
-  }, [goToMedia, media.length, mediaIndex]);
+    setMediaIndex((mediaIndex + 1) % media.length);
+  }, [media.length, mediaIndex]);
 
   const onCloseRef = useRef(onClose);
   const onPrevRef = useRef(onPrev);
@@ -115,7 +108,6 @@ export default function ProjectModal({
 
   useEffect(() => {
     setMediaIndex(0);
-    setSlideDirection(1);
   }, [project?.title]);
 
   // Lock scroll and move focus into the dialog only when it opens/closes.
@@ -210,8 +202,11 @@ export default function ProjectModal({
   const linkChipClassName =
     "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-sky-200 bg-white px-3 py-1.5 text-xs font-medium text-sky-900 transition-colors hover:border-sky-300 hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-600 dark:bg-slate-800 dark:text-sky-100 dark:hover:border-slate-500 dark:hover:bg-slate-700";
 
+  const currentMediaIndex =
+    media.length === 0 ? 0 : Math.min(mediaIndex, media.length - 1);
+
   const activeSlide =
-    media[mediaIndex] ??
+    media[currentMediaIndex] ??
     (project?.imageSrc
       ? {
           src: project.imageSrc,
@@ -222,23 +217,8 @@ export default function ProjectModal({
 
   const showMediaNav = hasMediaCarousel;
   const counterLabel = hasMediaCarousel
-    ? `${mediaIndex + 1} / ${media.length}`
+    ? `${currentMediaIndex + 1} / ${media.length}`
     : null;
-
-  const slideVariants = {
-    enter: (direction: number) => ({
-      x: 28 * direction,
-      opacity: 0,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-    },
-    exit: (direction: number) => ({
-      x: -28 * direction,
-      opacity: 0,
-    }),
-  };
 
   if (!mounted) return null;
 
@@ -354,36 +334,55 @@ export default function ProjectModal({
                   <div className="absolute inset-0">
                     <DrowsyDriverLiveDemo />
                   </div>
-                ) : (
-                  <AnimatePresence
-                    mode="wait"
-                    initial={false}
-                    custom={slideDirection}
-                  >
-                    <motion.div
-                      key={activeSlide?.src ?? project.title}
-                      className="absolute inset-0"
-                      custom={slideDirection}
-                      variants={slideVariants}
-                      initial={prefersReducedMotion ? false : "enter"}
-                      animate="center"
-                      exit={prefersReducedMotion ? undefined : "exit"}
-                      transition={{ duration: 0.2, ease: "easeOut" }}
-                    >
-                      {activeSlide ? (
+                ) : media.length > 0 ? (
+                  media.map((slide, index) => {
+                    const isActive = index === currentMediaIndex;
+                    const prevIndex =
+                      (currentMediaIndex - 1 + media.length) % media.length;
+                    const nextIndex = (currentMediaIndex + 1) % media.length;
+                    const isPriority =
+                      index === currentMediaIndex ||
+                      index === prevIndex ||
+                      index === nextIndex;
+
+                    return (
+                      <div
+                        key={slide.src}
+                        className={`absolute inset-0 ${
+                          isActive
+                            ? "z-10 opacity-100"
+                            : "pointer-events-none z-0 opacity-0"
+                        } ${
+                          prefersReducedMotion
+                            ? ""
+                            : "transition-opacity duration-150 ease-out"
+                        }`}
+                        aria-hidden={!isActive}
+                      >
                         <ModalImage
-                          src={activeSlide.src}
-                          alt={activeSlide.alt ?? activeSlide.title}
+                          src={slide.src}
+                          alt={slide.alt ?? slide.title}
                           fallback={fallback}
-                          lightBackground={activeSlide.lightBackground}
+                          lightBackground={slide.lightBackground}
+                          priority={isPriority}
                         />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center">
-                          {fallback}
-                        </div>
-                      )}
-                    </motion.div>
-                  </AnimatePresence>
+                      </div>
+                    );
+                  })
+                ) : activeSlide ? (
+                  <div className="absolute inset-0">
+                    <ModalImage
+                      src={activeSlide.src}
+                      alt={activeSlide.alt ?? activeSlide.title}
+                      fallback={fallback}
+                      lightBackground={activeSlide.lightBackground}
+                      priority
+                    />
+                  </div>
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    {fallback}
+                  </div>
                 )}
 
                 {showMediaNav && (
@@ -428,40 +427,33 @@ export default function ProjectModal({
               </div>
             ) : media.length > 0 ? (
               <div className="shrink-0 px-4 pt-3 sm:px-5">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={activeSlide?.src ?? mediaIndex}
-                    initial={
-                      prefersReducedMotion ? false : { opacity: 0, y: 4 }
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={
-                      prefersReducedMotion ? undefined : { opacity: 0, y: -3 }
-                    }
-                    transition={{ duration: 0.15 }}
-                  >
-                    <p className="text-sm font-medium text-sky-950 dark:text-sky-100">
-                      {activeSlide?.title}
+                <motion.div
+                  key={activeSlide?.src ?? currentMediaIndex}
+                  initial={prefersReducedMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.1 }}
+                >
+                  <p className="text-sm font-medium text-sky-950 dark:text-sky-100">
+                    {activeSlide?.title}
+                  </p>
+                  {activeSlide?.description ? (
+                    <p className="mt-0.5 truncate text-[13px] leading-snug text-slate-600 dark:text-slate-400">
+                      {activeSlide.description}
                     </p>
-                    {activeSlide?.description ? (
-                      <p className="mt-0.5 truncate text-[13px] leading-snug text-slate-600 dark:text-slate-400">
-                        {activeSlide.description}
-                      </p>
-                    ) : null}
-                  </motion.div>
-                </AnimatePresence>
+                  ) : null}
+                </motion.div>
 
                 {hasMediaCarousel && (
                   <div className="mt-3 flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {media.map((slide, index) => {
-                      const isActive = index === mediaIndex;
+                      const isActive = index === currentMediaIndex;
                       return (
                         <button
                           key={slide.src}
                           type="button"
                           onClick={() => {
-                            if (index === mediaIndex) return;
-                            goToMedia(index, index > mediaIndex ? 1 : -1);
+                            if (index === currentMediaIndex) return;
+                            setMediaIndex(index);
                           }}
                           aria-label={`Show ${slide.title}`}
                           aria-current={isActive ? "true" : undefined}
@@ -567,11 +559,13 @@ function ModalImage({
   alt,
   fallback,
   lightBackground,
+  priority = false,
 }: {
   src: string;
   alt: string;
   fallback: ReactNode;
   lightBackground?: boolean;
+  priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -600,6 +594,8 @@ function ModalImage({
           fill
           quality={95}
           sizes="(max-width: 672px) 100vw, 1344px"
+          priority={priority}
+          loading={priority ? undefined : "eager"}
           className="object-contain object-center"
           onError={() => setFailed(true)}
         />
