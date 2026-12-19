@@ -24,12 +24,6 @@ const siteUrl = "https://www.royho-career.com";
 const siteTitle = "Roy Ho | Data Science, Engineering, & AI";
 const siteDescription =
   "Portfolio of Roy Ho, a San Francisco data scientist and engineer working in AI. Projects in data engineering, machine learning, and full-stack data apps.";
-const ogImage = {
-  url: `${siteUrl}/roy-ho-headshot.jpg`,
-  width: 728,
-  height: 1024,
-  alt: "Roy Ho",
-} as const;
 const squareImage = {
   url: `${siteUrl}/roy-ho-headshot-square.jpg`,
   width: 728,
@@ -105,13 +99,13 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Roy Ho",
     type: "website",
-    images: [squareImage, ogImage],
+    images: [squareImage],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: siteTitle,
     description: siteDescription,
-    images: [ogImage.url],
+    images: [squareImage.url],
   },
 };
 

@@ -22,18 +22,18 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/roy-ho-headshot.jpg",
+        url: "/roy-ho-headshot-square.jpg",
         width: 728,
-        height: 1024,
+        height: 728,
         alt: "Roy Ho",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: askTitle,
     description: askDescription,
-    images: ["/roy-ho-headshot.jpg"],
+    images: ["/roy-ho-headshot-square.jpg"],
   },
 };
 
