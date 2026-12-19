@@ -50,7 +50,7 @@ export default function Home() {
             </SectionHeading>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 md:text-lg dark:text-slate-300">
               Outside of work, I enjoy thrifting, bass fishing, spending time outdoors, and
-              playing golf. I also love keeping up with fashion and
+              playing basketball and golf. I also love keeping up with fashion and
               music.
             </p>
             <HobbyGallery />

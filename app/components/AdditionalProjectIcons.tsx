@@ -2,10 +2,13 @@
 
 import type { CSSProperties } from "react";
 import { useId } from "react";
+import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import BasketballIcon from "./BasketballIcon";
 
 export type AdditionalProjectIconVariant =
+  | "hindsight"
+  | "solstice"
   | "sparkles"
   | "heart"
   | "wine"
@@ -28,6 +31,64 @@ const svgBase = {
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
 };
+
+function HindsightIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden
+    >
+      <path
+        d="M60 60 C44 36 14 36 14 60 C14 84 44 84 60 60 C76 36 106 36 106 60 C106 84 76 84 60 60 Z"
+        fill="none"
+        stroke="#9AA6AE"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="14" cy="60" r="7" fill="#0F1720" />
+      <circle cx="106" cy="60" r="7" fill="#0F1720" />
+      <circle
+        className="hindsight-logo-glow"
+        cx="60"
+        cy="60"
+        r="18"
+        fill="#2B8FD6"
+        opacity="0.2"
+      />
+      <circle
+        className="hindsight-logo-core"
+        cx="60"
+        cy="60"
+        r="10"
+        fill="#2B8FD6"
+      />
+    </svg>
+  );
+}
+
+function SolsticeIcon({ className }: { className?: string }) {
+  return (
+    <span className={`solstice-logo-mark relative inline-block ${className}`}>
+      <Image
+        src="/projects/solstice/logo-rays.png"
+        alt=""
+        fill
+        sizes="56px"
+        className="solstice-logo-rays object-contain"
+      />
+      <Image
+        src="/projects/solstice/logo-core.png"
+        alt=""
+        fill
+        sizes="56px"
+        className="object-contain"
+      />
+    </span>
+  );
+}
 
 function SparklesIcon({
   className,
@@ -354,6 +415,16 @@ export function AdditionalProjectIcon({
   const reduced = prefersReducedMotion === true;
 
   switch (variant) {
+    case "hindsight":
+      return (
+        <HindsightIcon
+          className={size === "lg" ? "h-auto w-20" : "h-auto w-14"}
+        />
+      );
+    case "solstice":
+      return (
+        <SolsticeIcon className="h-14 w-14" />
+      );
     case "sparkles":
       return (
         <SparklesIcon

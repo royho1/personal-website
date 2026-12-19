@@ -31,6 +31,7 @@ export type ProjectModalData = {
   demoHref?: string;
   imageSrc?: string;
   imageAlt?: string;
+  details?: string[];
   media?: ProjectMediaSlide[];
   /** In-modal interactive demo (camera stays on-device). */
   liveDemo?: ProjectLiveDemo;
@@ -372,8 +373,9 @@ export default function ProjectModal({
                       {activeSlide ? (
                         <ModalImage
                           src={activeSlide.src}
-                          alt={activeSlide.title}
+                          alt={activeSlide.alt ?? activeSlide.title}
                           fallback={fallback}
+                          lightBackground={activeSlide.lightBackground}
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center">
@@ -463,7 +465,11 @@ export default function ProjectModal({
                           }}
                           aria-label={`Show ${slide.title}`}
                           aria-current={isActive ? "true" : undefined}
-                          className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-md border-2 bg-sky-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-slate-800 ${
+                          className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
+                            slide.lightBackground
+                              ? "bg-white"
+                              : "bg-sky-50 dark:bg-slate-800"
+                          } ${
                             isActive
                               ? "border-sky-600 dark:border-sky-400"
                               : "border-transparent hover:border-sky-300 dark:hover:border-slate-500"
@@ -475,7 +481,11 @@ export default function ProjectModal({
                             fill
                             sizes="80px"
                             quality={70}
-                            className="pointer-events-none object-cover object-top"
+                            className={`pointer-events-none ${
+                              slide.lightBackground
+                                ? "object-contain object-center"
+                                : "object-cover object-top"
+                            }`}
                           />
                         </button>
                       );
@@ -488,16 +498,31 @@ export default function ProjectModal({
             {/* Scrollable description only */}
             <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3 sm:px-5">
               <AnimatePresence mode="wait" initial={false}>
-                <motion.p
-                  key={project.title}
-                  initial={prefersReducedMotion ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                  className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-400"
-                >
-                  {project.description}
-                </motion.p>
+                {project.details && project.details.length > 0 ? (
+                  <motion.ul
+                    key={project.title}
+                    initial={prefersReducedMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                    className="list-disc space-y-2 pl-4 text-[13px] leading-relaxed text-slate-600 dark:text-slate-400"
+                  >
+                    {project.details.map((detail) => (
+                      <li key={detail}>{detail}</li>
+                    ))}
+                  </motion.ul>
+                ) : (
+                  <motion.p
+                    key={project.title}
+                    initial={prefersReducedMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                    className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-400"
+                  >
+                    {project.description}
+                  </motion.p>
+                )}
               </AnimatePresence>
             </div>
 
@@ -541,10 +566,12 @@ function ModalImage({
   src,
   alt,
   fallback,
+  lightBackground,
 }: {
   src: string;
   alt: string;
   fallback: ReactNode;
+  lightBackground?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -561,14 +588,22 @@ function ModalImage({
   }
 
   return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      quality={95}
-      sizes="(max-width: 672px) 100vw, 1344px"
-      className="object-contain object-center"
-      onError={() => setFailed(true)}
-    />
+    <div
+      className={`flex h-full w-full items-center justify-center ${
+        lightBackground ? "rounded-lg bg-white p-3 sm:p-5" : ""
+      }`}
+    >
+      <div className="relative h-full w-full">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          quality={95}
+          sizes="(max-width: 672px) 100vw, 1344px"
+          className="object-contain object-center"
+          onError={() => setFailed(true)}
+        />
+      </div>
+    </div>
   );
 }

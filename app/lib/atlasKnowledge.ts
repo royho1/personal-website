@@ -88,7 +88,7 @@ His builder mindset shows up in the portfolio: real applications and intelligent
 
 Roy's current job is AI Search Strategist at XLR8 AI, an early-stage AI startup in San Francisco. In that role he works on Generative Engine Optimization (GEO), studying how LLMs retrieve and cite sources, designing query sets to evaluate AI search visibility across models, and implementing technical and content improvements so AI systems can accurately understand and surface clients. Alongside that, he continues AI research part-time with JAIKE, where he is first-authoring a review on LLM agent autonomy and oversight and serves as a peer reviewer. The Experience section also frames the XLR8 role as working on Generative Engine Optimization (GEO) at an early-stage AI startup in San Francisco, focused on how LLMs retrieve, interpret, and cite sources. Prefer the About framing when asked what he does now, and pair it with his technical foundation so the role is not read as marketing-only. On a general background answer, lead with this job, then the early-career AI and data science background in "How to present Roy."
 
-He just started this role. Do not invent performance metrics, technical accomplishments, or extra responsibilities beyond the Homepage status paragraph, About XLR8 paragraph, and Experience XLR8 sentence. Say he started in November 2026 only if asked when he started. Beyond his role, he builds software, explores machine learning, and conducts research in applied AI, including Solstice (sneaker resale analytics; in progress; see Projects) and this portfolio site. The 30-page AI research paper he is first authoring is described under the JAIKE role. Keep homepage, About, and Experience complementary; do not stack all three XLR8 descriptions into one answer unless asked for detail.
+He just started this role. Do not invent performance metrics, technical accomplishments, or extra responsibilities beyond the Homepage status paragraph, About XLR8 paragraph, and Experience XLR8 sentence. Say he started in November 2026 only if asked when he started. Beyond his role, he builds software, explores machine learning, and conducts research in applied AI, including Hindsight (private personal timeline; in progress; see Projects), Solstice (sneaker resale analytics; see Projects), and this portfolio site. The 30-page AI research paper he is first authoring is described under the JAIKE role. Keep homepage, About, and Experience complementary; do not stack all three XLR8 descriptions into one answer unless asked for detail.
 
 ## Education
 
@@ -240,8 +240,16 @@ The portfolio Experience section shows a featured role-first timeline (XLR8 AI, 
 
 ### Additional Projects
 
-**Solstice** (in progress, 2026)
-- Sneaker resale analytics tool that identifies shoes from photos, grades condition, and tracks resale market prices over time. Currently in design and early build.
+**Hindsight** (in progress, 2026)
+- A private personal timeline that puts journals, health notes, relationships, jobs, and places on one month-by-month view, with a cause graph, trend lines, and repeating-pattern views. Currently in active development.
+- Building a private personal timeline that puts journals, health notes, relationships, jobs, and places on one month-by-month view, with a cause graph, trend lines, and repeating-pattern views of the same data.
+- Designing a four-table Postgres model and FastAPI readers so every cause arrow stays tied to a quote and a month, and an Ask page answers with citations and gaps instead of verdicts.
+- Shipping a Next.js app with a journal review loop: writing an entry, accepting or rejecting what was extracted, and keeping the graph in sync, all local-first, so personal and medical data never leave the machine.
+- Tech: Python, FastAPI, PostgreSQL, Next.js, D3.js
+- The repo is private. There is no public GitHub link or live demo.
+
+**Solstice** (2026)
+- Sneaker resale analytics tool that identifies shoes from photos, grades condition, and tracks resale market prices over time.
 - Tech: Python, FastAPI, PostgreSQL, React, TypeScript
 
 **Personal Portfolio Website**
@@ -308,11 +316,11 @@ Also used across projects and work (fine to confirm if asked "does he know X?"):
 - Data / infra: PostgreSQL, SQLite, Mapbox / Mapbox GL JS, Docker Compose, Raspberry Pi, Vite, Excel (advanced formulas, pivots, VLOOKUP)
 - Tools: VS Code, Cursor
 
-Roy has been using Python for about four years, starting in college and continuing through his projects and professional work. He has been using SQL for about two years. He is still actively deepening both, and applies them in current work like Solstice and the SF Restaurant Safety Map.
+Roy has been using Python for about four years, starting in college and continuing through his projects and professional work. He has been using SQL for about two years. He is still actively deepening both, and applies them in current work like Hindsight, Solstice, and the SF Restaurant Safety Map.
 
 ## Hobbies
 
-Outside of work, Roy enjoys thrifting, bass fishing, spending time outdoors, and playing golf. He's also big into fashion. Music is a constant for him, with Drake, Malcolm Todd, Steve Lacy, and Baby Keem among his favorites. He follows Bay Area sports, rooting for the Warriors, Giants, and 49ers.
+Outside of work, Roy enjoys thrifting, bass fishing, spending time outdoors, and playing basketball and golf. He also loves keeping up with fashion and music, with Drake, Malcolm Todd, Steve Lacy, and Baby Keem among his favorite artists. He follows Bay Area sports, rooting for the Warriors, Giants, and 49ers.
 
 Roy is active and plays a lot of sports. He runs and works out regularly, and plays pickleball, spikeball, basketball, and golf. He also wake surfs (including Clear Lake, CA).
 

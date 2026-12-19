@@ -9,7 +9,6 @@ import {
 } from "framer-motion";
 import {
   HeartPulse,
-  MapPin,
   Star,
 } from "lucide-react";
 import { FaExpand, FaGithub } from "react-icons/fa";
@@ -39,6 +38,7 @@ import {
 import {
   DRAKE_TIME_SERIES_MEDIA,
   HEART_STROKE_RISK_PREDICTION_MEDIA,
+  HINDSIGHT_MEDIA,
   JOB_MARKET_ANALYTICS_DASHBOARD_MEDIA,
   MOVIE_REVIEWS_ANALYSIS_MEDIA,
   NBA_PLAYER_PREDICTION_MEDIA,
@@ -52,7 +52,7 @@ import {
   type ProjectMediaSlide,
 } from "../lib/projectImages";
 
-type FeaturedProjectIconVariant = "eye" | "bars" | "heart" | "mapPin";
+type FeaturedProjectIconVariant = "eye" | "bars" | "heart" | "ratingDots";
 
 type ProjectMediaFields = {
   imageSrc?: string;
@@ -77,6 +77,8 @@ type FeaturedProject = ProjectMediaFields & {
 type AdditionalProject = ProjectMediaFields & {
   name: string;
   description: string;
+  /** Modal-only bullets; card front still uses `description`. */
+  details?: string[];
   tech: string;
   tags: Tag[];
   githubHref?: string;
@@ -94,7 +96,7 @@ const featuredProjects: FeaturedProject[] = [
       "Full-stack map of 20,000+ health inspections across 7,700+ San Francisco restaurants from the DataSF feed, with a Python ETL pipeline into SQLite, a Flask REST API, and a React + Mapbox frontend for search, filters, and inspection details.",
     tech: "Python, SQL, Flask, React, Mapbox, ETL, Docker, SQLite",
     githubHref: "https://github.com/royho1/sf-restaurant-safety-map",
-    iconVariant: "mapPin",
+    iconVariant: "ratingDots",
     gradient:
       "from-teal-100 via-white to-cyan-100 dark:from-teal-900 dark:via-teal-950 dark:to-cyan-900",
     tags: ["Python", "SQL", "Data Visualization"],
@@ -129,15 +131,31 @@ const featuredProjects: FeaturedProject[] = [
 
 const additionalProjects: AdditionalProject[] = [
   {
+    name: "Hindsight",
+    description:
+      "A private personal timeline that puts journals, health notes, relationships, jobs, and places on one month-by-month view, with a cause graph, trend lines, and repeating-pattern views. Currently in active development.",
+    details: [
+      "Building a private personal timeline that puts journals, health notes, relationships, jobs, and places on one month-by-month view, with a cause graph, trend lines, and repeating-pattern views of the same data.",
+      "Designing a four-table Postgres model and FastAPI readers so every cause arrow stays tied to a quote and a month, and an Ask page answers with citations and gaps instead of verdicts.",
+      "Shipping a Next.js app with a journal review loop: writing an entry, accepting or rejecting what was extracted, and keeping the graph in sync, all local-first, so personal and medical data never leave the machine.",
+    ],
+    tech: "Python, FastAPI, PostgreSQL, Next.js, D3.js",
+    tags: ["Python", "SQL", "Data Visualization"],
+    status: "In Progress",
+    iconVariant: "hindsight",
+    gradient:
+      "from-[#E6F2FC] via-white to-[#F5F8FA] dark:from-sky-900 dark:via-sky-950 dark:to-slate-900",
+    media: HINDSIGHT_MEDIA,
+  },
+  {
     name: "Solstice",
     description:
       "Sneaker resale analytics tool that identifies shoes from photos, grades condition, and tracks resale market prices over time. Currently in design and early build.",
     tech: "Python, FastAPI, PostgreSQL, React, TypeScript",
     tags: ["Python", "SQL", "Machine Learning"],
-    status: "In Progress",
-    iconVariant: "sparkles",
+    iconVariant: "solstice",
     gradient:
-      "from-violet-100 via-white to-sky-100 dark:from-violet-900 dark:via-violet-950 dark:to-sky-900",
+      "from-orange-100 via-white to-amber-100 dark:from-orange-900 dark:via-orange-950 dark:to-amber-900",
     media: SOLSTICE_MEDIA,
   },
   {
@@ -253,34 +271,45 @@ const additionalProjects: AdditionalProject[] = [
   },
 ];
 
-function MapPinDropIcon({ className = "h-14 w-14" }: { className?: string }) {
+function RatingDotsIcon({ size = "lg" }: { size?: "sm" | "lg" | "xl" }) {
   const prefersReducedMotion = useReducedMotion();
-
-  const pin = (
-    <MapPin
-      className={`${className} text-emerald-500 dark:text-emerald-400`}
-      strokeWidth={1.75}
-      aria-hidden
-    />
-  );
-
-  if (prefersReducedMotion) {
-    return pin;
-  }
+  const dot = size === "xl" ? "h-7 w-7" : size === "lg" ? "h-5 w-5" : "h-3 w-3";
+  const gap = size === "xl" ? "gap-3.5" : size === "lg" ? "gap-2.5" : "gap-1.5";
+  const lift = size === "xl" ? -12 : size === "lg" ? -9 : -5;
+  const box = size === "xl" ? "h-20" : size === "lg" ? "h-14" : "h-9";
+  const colors = [
+    "bg-green-500 dark:bg-green-400",
+    "bg-yellow-400 dark:bg-yellow-300",
+    "bg-red-500 dark:bg-red-400",
+  ];
 
   return (
-    <motion.div
+    <div
+      className={`flex items-center justify-center ${gap} ${box}`}
       aria-hidden
-      animate={{ y: [0, 0, -7, 0] }}
-      transition={{
-        duration: 2.2,
-        times: [0, 0.72, 0.86, 1],
-        ease: "easeInOut",
-        repeat: Infinity,
-      }}
     >
-      {pin}
-    </motion.div>
+      {colors.map((c, i) =>
+        prefersReducedMotion ? (
+          <span
+            key={c}
+            className={`block shrink-0 rounded-full ${dot} ${c}`}
+          />
+        ) : (
+          <motion.span
+            key={c}
+            className={`block shrink-0 rounded-full ${dot} ${c}`}
+            animate={{ y: [0, lift, 0], scale: [1, 1.1, 1] }}
+            transition={{
+              duration: 1.4,
+              ease: "easeInOut",
+              repeat: Infinity,
+              repeatDelay: 0.6,
+              delay: i * 0.2,
+            }}
+          />
+        )
+      )}
+    </div>
   );
 }
 
@@ -332,8 +361,8 @@ function FeaturedProjectIcon({
     );
   }
 
-  if (variant === "mapPin") {
-    return <MapPinDropIcon className={iconClass} />;
+  if (variant === "ratingDots") {
+    return <RatingDotsIcon size={size} />;
   }
 
   return <DrowsyEyeIcon />;
@@ -502,6 +531,7 @@ function additionalToGalleryItem(project: AdditionalProject): GalleryItem {
     modal: {
       title: project.name,
       description: project.description,
+      details: project.details,
       tech: project.tech,
       githubHref: project.githubHref,
       demoHref: project.demoHref,
