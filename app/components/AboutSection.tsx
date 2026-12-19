@@ -133,7 +133,8 @@ export default function AboutSection() {
                 <span className="font-semibold text-sky-800 dark:text-sky-300">
                   query sets to evaluate AI search visibility
                 </span>{" "}
-                across models, and implementing technical and content
+                across Claude, ChatGPT, Gemini, Google AI Overviews, Perplexity,
+                and Grok, and implementing technical and content
                 improvements so AI systems can accurately understand and surface
                 our clients.
               </p>
