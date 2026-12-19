@@ -36,6 +36,8 @@ export type ProjectMediaSlide = {
   src: string;
   title: string;
   description: string;
+  /** Optional image alt; falls back to `title` in the modal. */
+  alt?: string;
 };
 
 export function projectMedia(
@@ -77,6 +79,21 @@ export const SF_RESTAURANT_SAFETY_MAP_MEDIA: ProjectMediaSlide[] = [
     title: "Insights Panel",
     description:
       "Citywide pass rate, rating breakdown, and places that need attention.",
+  },
+];
+
+export const HINDSIGHT_MEDIA: ProjectMediaSlide[] = [
+  {
+    src: "/projects/hindsight/hindsight-logo.png",
+    title: "Hindsight logo",
+    description: "A thin infinity loop with two end nodes and a glowing sky blue center.",
+    alt: "Hindsight logo: a thin infinity loop with two end nodes and a glowing sky blue center",
+  },
+  {
+    src: "/projects/hindsight/hindsight-wordmark.png",
+    title: "Hindsight wordmark",
+    description: "The dots of the two i's are styled as the logo's nodes.",
+    alt: "Hindsight wordmark, with the dots of the two i's styled as the logo's nodes",
   },
 ];
 

@@ -31,6 +31,7 @@ export type ProjectModalData = {
   demoHref?: string;
   imageSrc?: string;
   imageAlt?: string;
+  details?: string[];
   media?: ProjectMediaSlide[];
   /** In-modal interactive demo (camera stays on-device). */
   liveDemo?: ProjectLiveDemo;
@@ -372,7 +373,7 @@ export default function ProjectModal({
                       {activeSlide ? (
                         <ModalImage
                           src={activeSlide.src}
-                          alt={activeSlide.title}
+                          alt={activeSlide.alt ?? activeSlide.title}
                           fallback={fallback}
                         />
                       ) : (
@@ -488,16 +489,31 @@ export default function ProjectModal({
             {/* Scrollable description only */}
             <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3 sm:px-5">
               <AnimatePresence mode="wait" initial={false}>
-                <motion.p
-                  key={project.title}
-                  initial={prefersReducedMotion ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                  className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-400"
-                >
-                  {project.description}
-                </motion.p>
+                {project.details && project.details.length > 0 ? (
+                  <motion.ul
+                    key={project.title}
+                    initial={prefersReducedMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                    className="list-disc space-y-2 pl-4 text-[13px] leading-relaxed text-slate-600 dark:text-slate-400"
+                  >
+                    {project.details.map((detail) => (
+                      <li key={detail}>{detail}</li>
+                    ))}
+                  </motion.ul>
+                ) : (
+                  <motion.p
+                    key={project.title}
+                    initial={prefersReducedMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                    className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-400"
+                  >
+                    {project.description}
+                  </motion.p>
+                )}
               </AnimatePresence>
             </div>
 

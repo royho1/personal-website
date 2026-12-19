@@ -39,6 +39,7 @@ import {
 import {
   DRAKE_TIME_SERIES_MEDIA,
   HEART_STROKE_RISK_PREDICTION_MEDIA,
+  HINDSIGHT_MEDIA,
   JOB_MARKET_ANALYTICS_DASHBOARD_MEDIA,
   MOVIE_REVIEWS_ANALYSIS_MEDIA,
   NBA_PLAYER_PREDICTION_MEDIA,
@@ -77,6 +78,8 @@ type FeaturedProject = ProjectMediaFields & {
 type AdditionalProject = ProjectMediaFields & {
   name: string;
   description: string;
+  /** Modal-only bullets; card front still uses `description`. */
+  details?: string[];
   tech: string;
   tags: Tag[];
   githubHref?: string;
@@ -129,15 +132,31 @@ const featuredProjects: FeaturedProject[] = [
 
 const additionalProjects: AdditionalProject[] = [
   {
+    name: "Hindsight",
+    description:
+      "A private personal timeline that puts journals, health notes, relationships, jobs, and places on one month-by-month view, with a cause graph, trend lines, and repeating-pattern views. Currently in active development.",
+    details: [
+      "Building a private personal timeline that puts journals, health notes, relationships, jobs, and places on one month-by-month view, with a cause graph, trend lines, and repeating-pattern views of the same data.",
+      "Designing a four-table Postgres model and FastAPI readers so every cause arrow stays tied to a quote and a month, and an Ask page answers with citations and gaps instead of verdicts.",
+      "Shipping a Next.js app with a journal review loop: writing an entry, accepting or rejecting what was extracted, and keeping the graph in sync, all local-first, so personal and medical data never leave the machine.",
+    ],
+    tech: "Python, FastAPI, PostgreSQL, Next.js, D3.js",
+    tags: ["Python", "SQL", "Data Visualization"],
+    status: "In Progress",
+    iconVariant: "hindsight",
+    gradient:
+      "from-[#E6F2FC] via-white to-[#F5F8FA] dark:from-sky-900 dark:via-sky-950 dark:to-slate-900",
+    media: HINDSIGHT_MEDIA,
+  },
+  {
     name: "Solstice",
     description:
       "Sneaker resale analytics tool that identifies shoes from photos, grades condition, and tracks resale market prices over time. Currently in design and early build.",
     tech: "Python, FastAPI, PostgreSQL, React, TypeScript",
     tags: ["Python", "SQL", "Machine Learning"],
-    status: "In Progress",
-    iconVariant: "sparkles",
+    iconVariant: "solstice",
     gradient:
-      "from-violet-100 via-white to-sky-100 dark:from-violet-900 dark:via-violet-950 dark:to-sky-900",
+      "from-orange-100 via-white to-amber-100 dark:from-orange-900 dark:via-orange-950 dark:to-amber-900",
     media: SOLSTICE_MEDIA,
   },
   {
@@ -502,6 +521,7 @@ function additionalToGalleryItem(project: AdditionalProject): GalleryItem {
     modal: {
       title: project.name,
       description: project.description,
+      details: project.details,
       tech: project.tech,
       githubHref: project.githubHref,
       demoHref: project.demoHref,
