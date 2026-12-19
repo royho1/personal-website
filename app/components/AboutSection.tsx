@@ -152,7 +152,7 @@ export default function AboutSection() {
                 >
                   JAIKE
                 </a>
-                ), where I first-authored a review on{" "}
+                ), where I am first-authoring a review on{" "}
                 <span className="font-semibold text-sky-800 dark:text-sky-300">
                   LLM agent autonomy and oversight
                 </span>{" "}

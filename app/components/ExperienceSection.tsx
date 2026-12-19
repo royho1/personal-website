@@ -103,7 +103,7 @@ function DateMeta({
         <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[13px] font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
           <span
             aria-hidden
-            className="h-2 w-2 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400"
+            className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-emerald-600 text-emerald-500 dark:bg-emerald-400 dark:text-emerald-400"
           />
           Current
         </span>
@@ -134,7 +134,7 @@ function MobileDateRow({
         <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
           <span
             aria-hidden
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400"
+            className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 text-emerald-500 dark:bg-emerald-400 dark:text-emerald-400"
           />
           Current
         </span>
@@ -194,7 +194,7 @@ function ExperienceCard({
           aria-hidden
           className={`absolute left-1/2 z-10 hidden h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full md:block ${
             isPresent
-              ? "bg-emerald-600 ring-4 ring-emerald-100 dark:bg-emerald-500 dark:ring-emerald-950"
+              ? "pulse-dot bg-emerald-600 text-emerald-500 ring-4 ring-emerald-100 dark:bg-emerald-500 dark:text-emerald-400 dark:ring-emerald-950"
               : "border-2 border-sky-600 bg-white dark:border-sky-500 dark:bg-slate-900"
           }`}
           style={{ top: MARKER_TOP }}

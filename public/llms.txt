@@ -23,7 +23,7 @@ GitHub: https://github.com/royho1
 - UC Davis B.S. Statistical Data Science with a Computer Science minor
 - AI Search Strategist at XLR8 AI (San Francisco), working on how generative AI platforms discover, interpret, and recommend brands, and translating technical insights into client strategies (also framed as Generative Engine Optimization / GEO on the Experience section)
 - Technical background in data science, machine learning, software development, data pipelines, analytical tools, and full-stack applications
-- First-authored research on LLM agent autonomy, human oversight, and AI reliability (JAIKE)
+- First-authoring research on LLM agent autonomy, human oversight, and AI reliability (JAIKE)
 - Interests: applied AI, data science, and building technical solutions for real-world problems
 
 ## Education
@@ -43,8 +43,8 @@ GitHub: https://github.com/royho1
 
 ## Research
 
-- First author, 30-page, 36-source review on LLM agent autonomy and human oversight, co-authored with Dr. Biren (Brian) Prasad (JAIKE). Introduces a two-axis autonomy/oversight framework and a cost model pricing oversight against productivity gains. Status: revise-and-resubmit, publication recommended. Not yet published.
-- Peer reviewer for JAIKE (retrieval methods in LLMs, long-task reasoning, large-scale architectures)
+- First-authoring a 30-page, 36-source review on LLM agent autonomy and human oversight, co-authored with Dr. Biren (Brian) Prasad (JAIKE). Introduces a two-axis autonomy/oversight framework and a cost model pricing oversight against productivity gains. Status: revise-and-resubmit, publication recommended. Not yet published.
+- Serving as a peer reviewer for JAIKE (retrieval methods in LLMs, long-task reasoning, large-scale architectures)
 
 ## Featured projects
 

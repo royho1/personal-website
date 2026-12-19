@@ -346,14 +346,9 @@ function ProjectCardMedia({
 }: {
   gradient: string;
   fallback: ReactNode;
-  size: "featured" | "featured-lead" | "additional";
+  size: "featured" | "additional";
 }) {
-  const heightClass =
-    size === "featured-lead"
-      ? "h-52 flex-1 min-h-52"
-      : size === "featured"
-        ? "h-44"
-        : "h-28";
+  const heightClass = size === "featured" ? "h-44" : "h-28";
 
   return (
     <div
@@ -425,7 +420,6 @@ type FeaturedProjectCardProps = {
   galleryIndex: number;
   onOpen: (galleryIndex: number) => void;
   cardHoverLift: { y: number; transition: { duration: number; ease: "easeOut" } } | undefined;
-  lead?: boolean;
   className?: string;
 };
 
@@ -434,7 +428,6 @@ function FeaturedProjectCard({
   galleryIndex,
   onOpen,
   cardHoverLift,
-  lead = false,
   className = "",
 }: FeaturedProjectCardProps) {
   const domId =
@@ -475,41 +468,23 @@ function FeaturedProjectCard({
         fallback={
           <FeaturedProjectIcon
             variant={project.iconVariant}
-            size={lead ? "xl" : "lg"}
+            size="lg"
           />
         }
-        size={lead ? "featured-lead" : "featured"}
+        size="featured"
       />
 
-      <div
-        className={`flex flex-1 flex-col ${
-          lead ? "p-6 md:p-7" : "p-5 md:p-6"
-        }`}
-      >
-        <h3
-          className={`font-semibold text-sky-950 dark:text-sky-100 ${
-            lead ? "text-xl md:text-2xl" : "text-lg"
-          }`}
-        >
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <h3 className="text-lg font-semibold text-sky-950 dark:text-sky-100">
           {project.title}
         </h3>
-        <p
-          className={`mt-3 flex-1 leading-relaxed text-slate-600 dark:text-slate-300 ${
-            lead ? "text-base" : "text-sm"
-          }`}
-        >
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
           {project.description}
         </p>
-        <p
-          className={`pointer-events-none mt-4 text-slate-500 dark:text-slate-400 ${
-            lead ? "text-sm" : "text-xs"
-          }`}
-        >
+        <p className="pointer-events-none mt-4 text-xs text-slate-500 dark:text-slate-400">
           {project.tech}
         </p>
-        <span
-          className={`mt-5 ${lead ? "text-base" : "text-sm"} ${VIEW_PROJECT_LINK}`}
-        >
+        <span className={`mt-5 text-sm ${VIEW_PROJECT_LINK}`}>
           View project
           <FaExpand
             className={`h-4 w-4 ${VIEW_PROJECT_ICON}`}
@@ -688,14 +663,12 @@ export default function ProjectsSection() {
           })}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:grid-rows-2">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {visibleFeatured.map((project, index) => {
+            {visibleFeatured.map((project) => {
               const galleryIndex = gallery.findIndex(
                 (item) => item.id === project.title,
               );
-              const isLead = index === 0;
-              const leadAlone = isLead && visibleFeatured.length === 1;
 
               return (
                 <FeaturedProjectCard
@@ -704,14 +677,6 @@ export default function ProjectsSection() {
                   galleryIndex={galleryIndex}
                   onOpen={setSelectedIndex}
                   cardHoverLift={cardHoverLift}
-                  lead={isLead}
-                  className={
-                    isLead
-                      ? leadAlone
-                        ? "md:col-span-2 lg:col-span-3 lg:row-span-2"
-                        : "md:col-span-2 lg:col-span-2 lg:row-span-2"
-                      : undefined
-                  }
                 />
               );
             })}

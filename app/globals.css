@@ -605,8 +605,33 @@ html {
   }
 }
 
+/* Reusable pulse ring. Size and color stay on the host element. */
+.pulse-dot {
+  position: relative;
+}
+
+/* Timeline markers are already absolutely positioned; keep that so the
+ * pulse ring stays centered on the rail. */
+.pulse-dot.absolute {
+  position: absolute;
+}
+
+.pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: status-dot-pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .status-dot::before {
+    display: none;
+  }
+
+  .pulse-dot::before {
     display: none;
   }
 }
